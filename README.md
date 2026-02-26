@@ -25,3 +25,24 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+## API mock with json-server
+
+Install json-server (dev):
+
+```bash
+npm install --save-dev json-server
+```
+
+Start the mock API (runs on port 3000):
+
+```bash
+npm run json-server
+```
+
+The JSON database is `db.json` at project root. Endpoints example:
+
+- `GET /patients`
+- `POST /patients`
+
+Angular is configured to use `environment.apiUrl` (development -> `http://localhost:3000`).

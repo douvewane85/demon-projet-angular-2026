@@ -1,16 +1,15 @@
-import { ApplicationConfig } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { DEMANDE_SERVICE_TOKEN } from '@service';
-import { environment } from '../environments/environment';
-
+import { HttpClientModule } from '@angular/common/http';
+import { DEMANDE_SERVICE_PROVIDERS } from './features/private/demande/services';
+import { AUTH_SERVICE_PROVIDERS } from './core/services';
 import { routes } from './app.routes';
-
-
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    { provide: DEMANDE_SERVICE_TOKEN, useClass: environment.demandeServiceProvider.useClass }
+    ...DEMANDE_SERVICE_PROVIDERS,
+    ...AUTH_SERVICE_PROVIDERS,
+    importProvidersFrom(HttpClientModule)
   ]
-   
 };

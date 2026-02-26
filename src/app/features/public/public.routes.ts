@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { PublicComponent } from './public.component';
-import { LoginComponent } from './login/login.component';
+
 import { CreatePatientComponent } from './create-patient/create-patient.component';
 
 export const PUBLIC_ROUTES: Routes = [
@@ -10,8 +10,9 @@ export const PUBLIC_ROUTES: Routes = [
     children: [
       {
         path: 'login',
-        component: LoginComponent
+        loadComponent:() => import('./login/login.component').then(m => m.LoginComponent)
       },
+      
       {
         path: 'create-patient',
         component: CreatePatientComponent

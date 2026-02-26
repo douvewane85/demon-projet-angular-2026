@@ -2,6 +2,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "baseUrl": "./",
     "rootDir": "./src",
     "outDir": "./dist/out-tsc",
@@ -28,8 +29,8 @@
     "paths": {
       "@shared": ["src/app/shared"],
       "@shared/*": ["src/app/shared/*"],
-      "@service": ["src/app/features/private/demande/services"],
-      "@service/*": ["src/app/features/private/demande/services/*"],
+      "@service": ["src/app/core/services"],
+      "@service/*": ["src/app/core/services/*"],
       "@mock": ["src/app/mocks"],
       "@mock/*": ["src/app/mocks/*"]
     }
